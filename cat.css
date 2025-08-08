@@ -1,0 +1,132 @@
+/* Basic styles for the page */
+body, html {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    font-family: 'Arial', sans-serif;
+}
+
+/* The "park" or play area for the cat */
+.park {
+    width: 100%;
+    height: 100%;
+    background: #87CEEB; /* Sky blue */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+/* The grass at the bottom */
+.grass {
+    width: 100%;
+    height: 30%;
+    background: #2E8B57; /* SeaGreen */
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+/* The cat element */
+#cat {
+    width: 80px;
+    height: 60px;
+    position: absolute;
+    left: 50%;
+    bottom: 30%; /* Start on the grass */
+    transform: translateX(-50%);
+    transition: transform 0.1s linear;
+    z-index: 10;
+}
+
+/* Generic toy styles */
+.toy {
+    width: 25px;
+    height: 25px;
+    position: absolute;
+    display: none; /* Hidden by default */
+    z-index: 5;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    cursor: grab;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-radius: 50%;
+}
+
+/* Specific toy styles */
+#mouse-toy {
+    background-color: #F08080; /* LightCoral */
+    border: 2px solid #CD5C5C; /* IndianRed */
+}
+
+#yarn-toy {
+    background-color: #4682B4; /* SteelBlue */
+    border: 2px solid #4169E1; /* RoyalBlue */
+}
+
+/* Style for when a toy is being dragged */
+.toy.dragging {
+    cursor: grabbing;
+    transform: scale(1.1);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+/* UI Info boxes styling */
+.info-box {
+    position: absolute;
+    top: 20px;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 10px 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    z-index: 100;
+    font-weight: bold;
+}
+
+#instructions {
+    left: 50%;
+    transform: translateX(-50%);
+}
+#instructions h1 { margin: 0 0 5px 0; font-size: 1.2em; }
+#instructions p { margin: 0; font-size: 0.9em; }
+
+#emotion-display { right: 20px; font-size: 1.1em; }
+#energy-display { left: 20px; font-size: 1.1em; }
+
+/* Toy Selector UI */
+#toy-selector {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.85);
+    padding: 8px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    z-index: 100;
+    display: flex;
+    gap: 10px;
+}
+
+.toy-button {
+    padding: 8px 15px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background-color: #f0f0f0;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.toy-button:hover {
+    background-color: #e0e0e0;
+}
+
+.toy-button.active {
+    background-color: #87CEEB;
+    border-color: #4682B4;
+    color: white;
+}
